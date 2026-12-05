@@ -36,10 +36,10 @@ FROM ${BUILDER_BASE} AS build
 
 ARG ALPINE_BRANCH=v3.24
 ARG ALPINE_MIRROR=https://dl-cdn.alpinelinux.org/alpine
-ARG APK_TOOLS_STATIC_VERSION=3.0.9-r0
+ARG APK_TOOLS_STATIC_VERSION=3.0.11-r0
 # One package per architecture, so one sha256 per architecture.
-ARG APK_TOOLS_STATIC_SHA256_X86_64=0a1a0682375f66a83b7b903f6e4638ccfe312547d50d336b5f2be9fc391281be
-ARG APK_TOOLS_STATIC_SHA256_AARCH64=1f4c822fd14e8eb51ba27e17d5a1649aef33c91611c77eddeb318e8f2cb57fb1
+ARG APK_TOOLS_STATIC_SHA256_X86_64=4723d45bde5855ed0981547e92c17f4f0328f79fbdfda4aa47d769b9e03ff397
+ARG APK_TOOLS_STATIC_SHA256_AARCH64=11db4b50d7bb0f6a84d0521fe707357f5637b82081c1bc848a6d57ae9735e5c7
 # Weekly cache-buster: SonicSort's build scripts pass the current ISO week, so
 # the package install below re-runs (and picks up fixes) at least weekly.
 ARG OS_PATCH_WEEK=unset
