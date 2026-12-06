@@ -12,7 +12,7 @@
 # version and sha256 below -- installs the official image's six "world"
 # packages into an empty root with --initdb. apk verifies every index and
 # package signature against Alpine's public keys, vendored in keys/ and
-# cross-checked against alpinelinux/aports main/alpine-keys (3.24-stable):
+# cross-checked against alpinelinux/aports main/alpine-keys (3.25-stable):
 #   x86_64:
 #   4a6a0840 9c102bcc376af1498d549b77bdbfa815ae86faa1d2d82f040e616b18ef2df2d4
 #   5261cecb 12f899e55a7691225603d6fb3324940fc51cd7f133e7ead788663c2b7eecb00c
@@ -34,12 +34,12 @@ ARG BUILDER_BASE=debian:trixie-slim
 
 FROM ${BUILDER_BASE} AS build
 
-ARG ALPINE_BRANCH=v3.24
+ARG ALPINE_BRANCH=v3.25
 ARG ALPINE_MIRROR=https://dl-cdn.alpinelinux.org/alpine
 ARG APK_TOOLS_STATIC_VERSION=3.0.11-r0
 # One package per architecture, so one sha256 per architecture.
-ARG APK_TOOLS_STATIC_SHA256_X86_64=4723d45bde5855ed0981547e92c17f4f0328f79fbdfda4aa47d769b9e03ff397
-ARG APK_TOOLS_STATIC_SHA256_AARCH64=11db4b50d7bb0f6a84d0521fe707357f5637b82081c1bc848a6d57ae9735e5c7
+ARG APK_TOOLS_STATIC_SHA256_X86_64=4ff4777bbf81fae583c3d1834241b4b959eb3d5afc2913e25a9758c0ecf75520
+ARG APK_TOOLS_STATIC_SHA256_AARCH64=0cd2c73ec5aebc47069c62ac8bd729df56aba3801cb78efbd1d27d5569279308
 # Weekly cache-buster: SonicSort's build scripts pass the current ISO week, so
 # the package install below re-runs (and picks up fixes) at least weekly.
 ARG OS_PATCH_WEEK=unset
@@ -64,7 +64,7 @@ RUN set -eux; \
     tar -xzf /tmp/apk-tools-static.apk -C /tmp sbin/apk.static 2>/dev/null || [ -x /tmp/sbin/apk.static ]; \
     /tmp/sbin/apk.static --version
 
-# Mirrors Alpine's own minirootfs build (aports scripts/genrootfs.sh, 3.24-stable):
+# Mirrors Alpine's own minirootfs build (aports scripts/genrootfs.sh, 3.25-stable):
 # --no-scripts (so package install scripts don't add users such as busybox's
 # klogd, whose gid 101 would collide with images that create their own, e.g.
 # nginx), busybox applet symlinks created explicitly from `busybox --list-full`
